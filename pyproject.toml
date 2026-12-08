@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tenelis"
+version = "1.0.0"
+description = "Python SDK for Tenelis: Firecracker microVM sandboxes for AI agents on EU bare metal"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["tenelis", "sandbox", "firecracker", "microvm", "ai", "agents", "code-interpreter", "code-execution"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Internet :: WWW/HTTP",
+  "Framework :: AsyncIO",
+  "Typing :: Typed",
+]
+dependencies = [
+  "curl_cffi>=0.15,<1",
+  "urllib3>=1.26.11,<3",
+  "aiohttp>=3.9,<4",
+  "websockets>=13,<17",
+]
+
+[project.optional-dependencies]
+otel = ["opentelemetry-api>=1.20,<2"]
+dev = ["ruff>=0.6", "mypy>=1.10", "pytest>=8", "pytest-asyncio>=0.23", "build", "twine"]
+langchain = [
+  "langchain>=0.3",
+  "langgraph>=0.2",
+  "deepagents",
+  "langchain-openai",
+  "langchain-anthropic",
+  "langchain-google-genai",
+]
+
+[project.urls]
+Homepage = "https://tenelis.com"
+Documentation = "https://docs.tenelis.com/reference/python-sdk"
+Console = "https://console.tenelis.com"
+
+[project.scripts]
+tenelis-sandbox = "tenelis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tenelis*"]
+
+[tool.setuptools.package-data]
+tenelis = ["py.typed"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = ["tenelis/models.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "RUF100"]
+ignore = ["E501", "B008", "B904", "UP006", "UP007", "UP035", "UP037", "UP045", "UP041"]
+
+[tool.ruff.lint.per-file-ignores]
+"tenelis/_sync/*" = ["I001", "UP028"]
+"tests/*" = ["B", "E741"]
+"tests/test_live_e2e.py" = ["F841", "F821", "F401", "I001"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["tenelis"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = false
+exclude = ["tenelis/integrations/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["live: talks to the real Tenelis API (set TENELIS_LIVE=1)"]
