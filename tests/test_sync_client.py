@@ -112,7 +112,7 @@ def test_upload_download_file_and_dirs(cfg, tmp_path):
     assert out.read_bytes() == b"abc" * 1000
     proj = tmp_path / "proj"
     (proj / "pkg").mkdir(parents=True)
-    (proj / "pkg" / "m.py").write_text("print(1)\n")
+    (proj / "pkg" / "m.py").write_bytes(b"print(1)\n")  # bytes: write_text would add \r\n on Windows
     (proj / "node_modules").mkdir()
     (proj / "node_modules" / "skip.js").write_text("x")
     sbx.fs.upload_dir(proj, "/workspace/proj")

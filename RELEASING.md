@@ -11,6 +11,8 @@ Pushing a version tag publishes the package. `.github/workflows/release.yml` the
 ## Every release
 
 ```bash
+# 0. if the API changed: refresh the spec copy and the generated models
+cp ../../docs/openapi.json openapi.json && python3 scripts/generate_models.py
 # 1. bump `version` in pyproject.toml and add a "## 1.2.3 (YYYY-MM-DD)" section to CHANGELOG.md
 git commit -am "Release 1.2.3"
 git push origin main

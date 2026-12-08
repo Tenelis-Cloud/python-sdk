@@ -24,7 +24,7 @@ from tenelis._errors import (
 from tenelis._model import type_response
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SPEC = ROOT.parent.parent / "docs" / "openapi.json"
+SPEC = ROOT / "openapi.json"  # copy of docs/openapi.json, kept in this repo so CI checks the contract
 
 
 def test_sync_package_is_generated_from_async_source():
@@ -58,7 +58,7 @@ def test_every_sdk_path_exists_in_openapi():
         concrete = re.sub(r"\{[^}]+\}", "x", concrete).split("?", 1)[0]
         if not any(m == method and rx.match(concrete) for m, rx in routes):
             missing.append(f"{method} {path}")
-    assert not missing, "SDK calls paths missing from docs/openapi.json:\n" + "\n".join(missing)
+    assert not missing, "SDK calls paths missing from openapi.json:\n" + "\n".join(missing)
 
 
 # Endpoints the SDK reaches through helpers (``self._p(...)``) that the regex above cannot see.

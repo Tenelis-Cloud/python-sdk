@@ -18,7 +18,7 @@ import sys
 from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SPEC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent.parent / "docs" / "openapi.json"
+SPEC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "openapi.json"
 OUT = ROOT / "tenelis" / "models.py"
 
 # Component schemas that are request bodies, or that the SDK defines itself with richer behaviour.
